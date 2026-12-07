@@ -14,6 +14,7 @@ export const assetTypes = {
   'users.html': 'text/html; charset=utf-8',
   'routes.html': 'text/html; charset=utf-8',
   'vehicles.html': 'text/html; charset=utf-8',
+  'settings.html': 'text/html; charset=utf-8',
   'styles.css': 'text/css; charset=utf-8',
   'app.js': 'text/javascript; charset=utf-8',
   'login.js': 'text/javascript; charset=utf-8',
@@ -21,11 +22,12 @@ export const assetTypes = {
   'users.js': 'text/javascript; charset=utf-8',
   'routes.js': 'text/javascript; charset=utf-8',
   'vehicles.js': 'text/javascript; charset=utf-8',
+  'settings.js': 'text/javascript; charset=utf-8',
   'route.js': 'text/javascript; charset=utf-8',
 }
 
-const panelPages = new Map([['/rutas', 'routes.html'], ['/usuarios', 'users.html'], ['/recorrido', 'index.html'], ['/vehiculos', 'vehicles.html']])
-const apiReads = new Map([['/api/users', '/panel/users'], ['/api/routes', '/panel/routes'], ['/api/coordinates', '/panel/coordinates'], ['/api/vehicles', '/panel/vehicles']])
+const panelPages = new Map([['/rutas', 'routes.html'], ['/usuarios', 'users.html'], ['/recorrido', 'index.html'], ['/vehiculos', 'vehicles.html'], ['/configuracion', 'settings.html']])
+const apiReads = new Map([['/api/users', '/panel/users'], ['/api/routes', '/panel/routes'], ['/api/coordinates', '/panel/coordinates'], ['/api/vehicles', '/panel/vehicles'], ['/api/settings/message-interval', '/settings/message-interval']])
 const panelEndpoints = new Set(apiReads.values())
 
 export function normalizeGpsBaseUrl(value = defaultGpsUrl) {
@@ -142,6 +144,7 @@ async function proxyPanel(request, url, token, gps) {
     path = pathname.replace('/api/', '/panel/')
   }
   if (method === 'PUT' && /^\/api\/users\/[0-9a-f-]{36}\/(role|password|nombre)$/i.test(pathname)) path = pathname.replace('/api/', '/panel/')
+  if (method === 'PUT' && pathname === '/api/settings/message-interval') path = apiReads.get(pathname)
   if (!path) return json(404, { error: 'Operación desconocida.' })
   if (!token) return json(401, { error: 'Iniciá sesión para continuar.' })
 

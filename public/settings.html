@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configuración · Visor GPS</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/settings.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="panel-header">
+      <a class="brand" href="/rutas"><span class="brand-mark" aria-hidden="true">⌖</span> Visor GPS</a>
+      <nav aria-label="Panel GPS"><a href="/rutas">Rutas</a><a href="/usuarios">Usuarios</a><a href="/vehiculos">Vehículos</a><a href="/configuracion" aria-current="page">Configuración</a></nav>
+      <span id="account" class="account"></span>
+      <button id="logout" class="header-button" type="button">Cerrar sesión</button>
+    </div>
+  </header>
+  <main>
+    <div class="intro"><h1>Configuración</h1></div>
+    <section class="panel data-panel" aria-labelledby="message-settings-title">
+      <h2 id="message-settings-title">Envío de mensajes</h2>
+      <form id="message-settings-form" class="data-toolbar">
+        <div class="field">
+          <label for="message-minutes">Intervalo de envío en minutos</label>
+          <input id="message-minutes" name="minutes" type="number" min="1" max="2147483647" step="1" required disabled>
+        </div>
+        <button id="save-message-minutes" class="primary" type="submit" hidden>Guardar</button>
+      </form>
+      <p id="message-settings-status" class="muted" role="status">Cargando intervalo…</p>
+    </section>
+  </main>
+</body>
+</html>
