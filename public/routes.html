@@ -22,7 +22,6 @@
       <div class="data-toolbar">
         <div class="field"><label for="filter-user">Chofer</label><select id="filter-user" disabled><option value="">Todos los choferes</option></select></div>
         <div class="field"><label for="filter-route">Nombre o ID de ruta</label><input id="filter-route" type="search" placeholder="Buscar ruta" disabled></div>
-        <button id="start-route" class="primary" type="button" disabled>Iniciar ruta</button>
       </div>
       <p id="routes-status" class="muted" role="status">Cargando rutas…</p>
       <div id="route-table" class="table-scroll" hidden>
@@ -32,20 +31,6 @@
         </table>
       </div>
     </section>
-    <dialog id="route-dialog" class="panel user-dialog" aria-labelledby="route-dialog-title">
-      <h2 id="route-dialog-title">Iniciar ruta</h2>
-      <form id="route-start-form">
-        <div class="field"><label for="start-name">Nombre de la ruta</label><input id="start-name" name="routeName" maxlength="120" required></div>
-        <div class="field"><label for="start-id">ID de ruta</label><input id="start-id" name="routeId" maxlength="100" required></div>
-        <div class="field"><label for="start-driver">Chofer</label><select id="start-driver" name="userId" required></select></div>
-        <div class="field"><label for="start-vehicle">Vehículo</label><select id="start-vehicle" name="vehicleId" required></select></div>
-        <p id="route-form-status" class="muted" role="status" hidden></p>
-        <div class="dialog-actions">
-          <button id="route-cancel" class="fit" type="button">Cancelar</button>
-          <button id="route-save" class="primary" type="submit">Iniciar ruta</button>
-        </div>
-      </form>
-    </dialog>
     <dialog id="route-name-dialog" class="panel user-dialog" aria-labelledby="route-name-title">
       <h2 id="route-name-title">Cambiar nombre de ruta</h2>
       <form id="route-name-form">

@@ -6,12 +6,6 @@ const table = document.querySelector('#route-table')
 const rows = document.querySelector('#route-list')
 const status = document.querySelector('#routes-status')
 const dateFormat = new Intl.DateTimeFormat('es-AR', { dateStyle: 'short', timeStyle: 'short' })
-const start = document.querySelector('#start-route')
-const dialog = document.querySelector('#route-dialog')
-const startForm = document.querySelector('#route-start-form')
-const formStatus = document.querySelector('#route-form-status')
-const save = document.querySelector('#route-save')
-const cancel = document.querySelector('#route-cancel')
 const nameDialog = document.querySelector('#route-name-dialog')
 const nameForm = document.querySelector('#route-name-form')
 const nameStatus = document.querySelector('#route-name-status')
@@ -95,62 +89,6 @@ async function finishRoute(route, button) {
   }
 }
 
-start.addEventListener('click', async () => {
-  start.disabled = true
-  try {
-    const [users, vehicles, currentRoutes] = await Promise.all([
-      panelFetch('/api/users'), panelFetch('/api/vehicles'), panelFetch('/api/routes'),
-    ])
-    const drivers = users.filter(user => user.roles.includes('CHOFER'))
-    const occupied = new Set(currentRoutes.filter(route => route.status === 'En progreso').map(route => route.vehicleId))
-    const available = vehicles.filter(vehicle => !occupied.has(vehicle.id))
-    startForm.reset()
-    const driverSelect = startForm.elements.userId
-    const vehicleSelect = startForm.elements.vehicleId
-    driverSelect.replaceChildren(new Option('Seleccioná un chofer', ''),
-      ...drivers.map(driver => {
-        const nombre = driver.nombre && driver.nombre !== driver.username
-          ? driver.nombre + ' (' + driver.username + ')'
-          : driver.username
-        return new Option(nombre, driver.id)
-      }))
-    if (drivers.some(driver => driver.id === filterUser.value)) driverSelect.value = filterUser.value
-    vehicleSelect.replaceChildren(new Option('Seleccioná un vehículo', ''),
-      ...available.map(vehicle => new Option(vehicle.chapa + ' · ' + vehicle.marca + ' ' + vehicle.modelo, vehicle.id)))
-    save.disabled = !drivers.length || !available.length
-    showStatus(formStatus, !drivers.length ? 'No hay choferes registrados.' : !available.length ? 'No hay vehículos disponibles.' : '')
-    dialog.showModal()
-  } catch (error) {
-    showStatus(status, error.message, true)
-  } finally {
-    start.disabled = false
-  }
-})
-
-startForm.addEventListener('submit', async event => {
-  event.preventDefault()
-  save.disabled = cancel.disabled = true
-  const body = Object.fromEntries(new FormData(startForm))
-  try {
-    await panelFetch('/api/routes', { method: 'PUT', body: { ...body, status: 'Activo' } })
-  } catch (error) {
-    showStatus(formStatus, error.message, true)
-    return
-  } finally {
-    save.disabled = cancel.disabled = false
-  }
-  dialog.close()
-  try {
-    await loadRoutes()
-    showStatus(status, 'Ruta en progreso.')
-  } catch (error) {
-    showStatus(status, error.message, true)
-  }
-})
-
-dialog.addEventListener('cancel', event => { if (cancel.disabled) event.preventDefault() })
-cancel.addEventListener('click', () => dialog.close())
-
 nameForm.addEventListener('submit', async event => {
   event.preventDefault()
   nameSave.disabled = nameCancel.disabled = true
@@ -179,7 +117,7 @@ nameCancel.addEventListener('click', () => nameDialog.close())
 async function initialize() {
   try {
     await Promise.all([loadSession(), loadRoutes(new URLSearchParams(location.search).get('userId') ?? '')])
-    filterUser.disabled = filterRoute.disabled = start.disabled = false
+    filterUser.disabled = filterRoute.disabled = false
   } catch (error) {
     showStatus(status, error.message, true)
   }

@@ -27,7 +27,7 @@ export const assetTypes = {
 }
 
 const panelPages = new Map([['/rutas', 'routes.html'], ['/usuarios', 'users.html'], ['/recorrido', 'index.html'], ['/vehiculos', 'vehicles.html'], ['/configuracion', 'settings.html']])
-const apiReads = new Map([['/api/users', '/panel/users'], ['/api/routes', '/panel/routes'], ['/api/coordinates', '/panel/coordinates'], ['/api/vehicles', '/panel/vehicles'], ['/api/settings/message-interval', '/settings/message-interval']])
+const apiReads = new Map([['/api/users', '/panel/users'], ['/api/routes', '/panel/routes'], ['/api/coordinates', '/panel/coordinates'], ['/api/vehicles', '/panel/vehicles'], ['/api/settings/message-interval', '/settings/message-interval'], ['/api/settings/message-phone', '/settings/message-phone']])
 const panelEndpoints = new Set(apiReads.values())
 
 export function normalizeGpsBaseUrl(value = defaultGpsUrl) {
@@ -144,7 +144,7 @@ async function proxyPanel(request, url, token, gps) {
     path = pathname.replace('/api/', '/panel/')
   }
   if (method === 'PUT' && /^\/api\/users\/[0-9a-f-]{36}\/(role|password|nombre)$/i.test(pathname)) path = pathname.replace('/api/', '/panel/')
-  if (method === 'PUT' && pathname === '/api/settings/message-interval') path = apiReads.get(pathname)
+  if (method === 'PUT' && (pathname === '/api/settings/message-interval' || pathname === '/api/settings/message-phone')) path = apiReads.get(pathname)
   if (!path) return json(404, { error: 'Operación desconocida.' })
   if (!token) return json(401, { error: 'Iniciá sesión para continuar.' })
 
@@ -152,16 +152,23 @@ async function proxyPanel(request, url, token, gps) {
   if (method === 'POST' || method === 'PUT') {
     const payload = await readJson(request)
     if (!payload) return json(400, { error: 'Los datos enviados no son válidos.' })
+    if (method === 'PUT' && pathname === '/api/routes' && payload.status !== 'Completado') {
+      return json(400, { error: 'Desde el panel web solo se pueden finalizar rutas.' })
+    }
     body = JSON.stringify(payload)
   }
   const response = await gps(path + (method === 'GET' ? search : ''), { method, token, body })
   if (response.status === 204) return noContent()
   if (response.status === 401) return json(401, { error: 'Tu sesión venció. Volvé a ingresar.' }, sessionCookie(url))
+  const problem = response.ok ? null : await response.json().catch(() => null)
+  if (method === 'GET' && path === '/settings/message-phone' && response.status === 404 &&
+      problem?.type === 'urn:smslook:message-phone-not-configured') {
+    return json(200, null)
+  }
   if (response.status === 404 && panelEndpoints.has(path)) {
     return json(404, { error: `La API GPS configurada respondió 404 para ${path}. Verificá la URL base y que la API tenga desplegada la versión del panel.` })
   }
   if (!response.ok) {
-    const problem = await response.json().catch(() => null)
     const details = Object.values(problem?.errors ?? {}).flat().filter(value => typeof value === 'string')
     const fallback = response.status === 403
       ? 'Tu rol no permite esta operación.'

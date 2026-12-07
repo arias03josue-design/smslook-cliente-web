@@ -28,6 +28,15 @@
         <button id="save-message-minutes" class="primary" type="submit" hidden>Guardar</button>
       </form>
       <p id="message-settings-status" class="muted" role="status">Cargando intervalo…</p>
+      <form id="message-phone-form" class="data-toolbar">
+        <div class="field">
+          <label for="message-phone">Teléfono de destino</label>
+          <input id="message-phone" name="phoneNumber" type="tel" autocomplete="tel" maxlength="64"
+                 placeholder="0981 234 567" required disabled>
+        </div>
+        <button id="save-message-phone" class="primary" type="submit" hidden>Guardar teléfono</button>
+      </form>
+      <p id="message-phone-status" class="muted" role="status">Cargando teléfono…</p>
     </section>
   </main>
 </body>
