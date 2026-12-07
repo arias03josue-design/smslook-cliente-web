@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Usuarios · Visor GPS</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/users.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="panel-header">
+      <a class="brand" href="/rutas"><span class="brand-mark" aria-hidden="true">⌖</span> Visor GPS</a>
+      <nav aria-label="Panel GPS"><a href="/rutas">Rutas</a><a href="/usuarios" aria-current="page">Usuarios</a><a href="/vehiculos">Vehículos</a></nav>
+      <span id="account" class="account"></span>
+      <button id="logout" class="header-button" type="button">Cerrar sesión</button>
+    </div>
+  </header>
+  <main>
+    <div class="intro"><h1 id="users-title">Usuarios</h1><p id="users-description">Consultá las cuentas y sus rutas registradas.</p></div>
+    <section class="panel data-panel" aria-label="Listado de usuarios">
+      <div class="data-toolbar">
+        <div class="field"><label for="filter-name">Nombre o usuario</label><input id="filter-name" type="search" placeholder="Buscar usuario" disabled></div>
+        <button id="create-user" class="primary" type="button" hidden>Crear usuario</button>
+      </div>
+      <p id="users-status" class="muted" role="status">Cargando usuarios…</p>
+      <div id="users-table" class="table-scroll" hidden>
+        <table>
+          <thead><tr><th scope="col">Nombre</th><th scope="col">Usuario</th><th scope="col">Rol</th><th scope="col">Acciones</th></tr></thead>
+          <tbody id="users-list"></tbody>
+        </table>
+      </div>
+    </section>
+    <dialog id="user-dialog" class="panel user-dialog" aria-labelledby="dialog-title">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-user" class="muted" hidden></p>
+      <form id="user-form">
+        <div class="field" data-field="nombre">
+          <label for="edit-display-name">Nombre</label>
+          <input id="edit-display-name" name="nombre" maxlength="120" autocomplete="name">
+        </div>
+        <div class="field" data-field="username">
+          <label for="edit-name">Nombre de usuario</label>
+          <input id="edit-name" name="username" minlength="3" maxlength="64" pattern="[A-Za-z0-9._\-]+" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field" data-field="password">
+          <label for="edit-password">Contraseña nueva</label>
+          <input id="edit-password" name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" aria-describedby="password-length">
+          <small id="password-length" class="muted">Entre 12 y 128 caracteres.</small>
+        </div>
+        <div class="field" data-field="role">
+          <label for="edit-role">Rol</label>
+          <select id="edit-role" name="role"><option value="">Seleccioná un rol</option><option value="ADMINISTRADOR">Administrador</option><option value="OFICINA">Oficina</option><option value="CHOFER">Chofer</option></select>
+        </div>
+        <p id="dialog-status" class="muted error" role="alert" hidden></p>
+        <div class="dialog-actions"><button id="cancel-dialog" class="fit" type="button">Cancelar</button><button id="save-user" class="primary" type="submit">Guardar</button></div>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

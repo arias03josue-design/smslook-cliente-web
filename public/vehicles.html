@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vehículos · Visor GPS</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/vehicles.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="panel-header">
+      <a class="brand" href="/rutas"><span class="brand-mark" aria-hidden="true">⌖</span> Visor GPS</a>
+      <nav aria-label="Panel GPS"><a href="/rutas">Rutas</a><a href="/usuarios">Usuarios</a><a href="/vehiculos" aria-current="page">Vehículos</a></nav>
+      <span id="account" class="account"></span>
+      <button id="logout" class="header-button" type="button">Cerrar sesión</button>
+    </div>
+  </header>
+  <main>
+    <div class="intro"><h1>Vehículos</h1></div>
+    <section class="panel data-panel" aria-label="Listado de vehículos">
+      <div class="data-toolbar"><button id="add-vehicle" class="primary" type="button" hidden>Agregar vehículo</button></div>
+      <p id="vehicle-status" class="muted" role="status">Cargando vehículos…</p>
+      <div id="vehicle-table" class="table-scroll" hidden>
+        <table>
+          <thead><tr><th scope="col">Chapa</th><th scope="col">Marca</th><th scope="col">Modelo</th><th scope="col">Año</th><th id="vehicle-actions" scope="col" hidden>Acciones</th></tr></thead>
+          <tbody id="vehicle-list"></tbody>
+        </table>
+      </div>
+    </section>
+    <dialog id="vehicle-dialog" class="panel user-dialog" aria-labelledby="vehicle-dialog-title">
+      <h2 id="vehicle-dialog-title">Agregar vehículo</h2>
+      <form id="vehicle-form">
+        <div class="field"><label for="vehicle-plate">Chapa</label><input id="vehicle-plate" name="chapa" maxlength="24" required></div>
+        <div class="field"><label for="vehicle-brand">Marca</label><input id="vehicle-brand" name="marca" maxlength="100" required></div>
+        <div class="field"><label for="vehicle-model">Modelo</label><input id="vehicle-model" name="modelo" maxlength="100" required></div>
+        <div class="field"><label for="vehicle-year">Año</label><input id="vehicle-year" name="año" type="number" min="1886" step="1" required></div>
+        <p id="vehicle-form-status" class="muted" role="status" hidden></p>
+        <div class="dialog-actions">
+          <button id="cancel-vehicle" class="fit" type="button">Cancelar</button>
+          <button id="save-vehicle" class="primary" type="submit">Guardar</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

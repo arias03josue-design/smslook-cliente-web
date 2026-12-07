@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102923">
+  <title>Visor de recorridos GPS</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="panel-header">
+      <a class="brand" href="/rutas"><span class="brand-mark" aria-hidden="true">⌖</span> Visor GPS</a>
+      <nav aria-label="Panel GPS"><a href="/rutas">Rutas</a><a href="/usuarios">Usuarios</a><a href="/vehiculos">Vehículos</a></nav>
+      <span id="account" class="account"></span>
+      <button id="logout" class="header-button" type="button">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <a class="table-link back-link" href="/rutas">Volver a rutas</a>
+      <h1 id="route-title">Recorrido GPS</h1>
+      <p id="route-identifier" hidden></p>
+    </div>
+
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Consulta y registros">
+        <section class="panel query" aria-labelledby="query-title">
+          <h2 id="query-title">Datos del recorrido</h2>
+          <dl class="route-details">
+            <div><dt>Conductor</dt><dd id="route-driver">—</dd><dd id="route-account" class="muted" hidden></dd></div>
+            <div><dt>Vehículo</dt><dd id="route-vehicle">—</dd><dd id="route-vehicle-model" class="muted" hidden></dd></div>
+            <div><dt>Estado</dt><dd id="route-state">—</dd></div>
+          </dl>
+          <form id="query-form">
+            <button class="primary" type="submit">Actualizar recorrido</button>
+          </form>
+          <p class="routing-note">OSRM recibe las coordenadas y sus horas para estimar el trayecto entre registros.</p>
+        </section>
+
+        <section class="panel records" aria-labelledby="records-title">
+          <div class="records-header">
+            <h2 id="records-title">Puntos registrados</h2>
+            <span id="point-count" class="count" hidden></span>
+          </div>
+          <p id="records-empty" class="muted">Los puntos se mostrarán en orden cronológico.</p>
+          <ol id="point-list" class="timeline" aria-label="Puntos en orden cronológico" hidden></ol>
+        </section>
+      </aside>
+
+      <section class="panel map-panel" aria-labelledby="map-title">
+        <div class="map-header">
+          <div>
+            <h2 id="map-title">Mapa del recorrido</h2>
+            <p id="status" class="muted" role="status">Cargando posiciones GPS…</p>
+          </div>
+          <button id="fit-map" class="fit" type="button" hidden>Centrar recorrido</button>
+        </div>
+        <div id="map" aria-label="Mapa interactivo del recorrido"></div>
+        <div class="map-footer" aria-label="Referencias del mapa">
+          <ul class="legend">
+            <li id="start-legend" hidden><span class="dot start"></span>Inicio</li>
+            <li id="sampled-legend" hidden><span class="dot sampled"></span>Punto GPS</li>
+            <li id="latest-legend" hidden><span class="dot latest"></span>Último punto registrado</li>
+            <li id="finish-legend" hidden><span class="dot finish"></span>Fin</li>
+            <li id="street-legend" hidden><span class="line street"></span>Trayecto estimado</li>
+            <li id="direct-legend" hidden><span class="line direct"></span>Sin ajuste a calles</li>
+          </ul>
+          <a class="edit-map" href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Corregir el mapa</a>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+services:
+  smslook-web:
+    build: .
+    restart: unless-stopped
+    environment:
+      GPS_API_URL: "${GPS_API_URL:-http://api-gps:8080}"
+      GPS_WEB_ORIGIN: "${GPS_WEB_ORIGIN:-}"
+    ports:
+      - "127.0.0.1:${GPS_WEB_PORT:-3000}:3000"
+    networks:
+      - apps_net
+
+networks:
+  apps_net:
+    name: apps_net
+    external: true

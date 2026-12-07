@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rutas · Visor GPS</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/routes.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="panel-header">
+      <a class="brand" href="/rutas"><span class="brand-mark" aria-hidden="true">⌖</span> Visor GPS</a>
+      <nav aria-label="Panel GPS"><a href="/rutas" aria-current="page">Rutas</a><a href="/usuarios">Usuarios</a><a href="/vehiculos">Vehículos</a></nav>
+      <span id="account" class="account"></span>
+      <button id="logout" class="header-button" type="button">Cerrar sesión</button>
+    </div>
+  </header>
+  <main>
+    <div class="intro"><h1>Rutas registradas</h1><p>Buscá un recorrido y abrilo en el mapa.</p></div>
+    <section class="panel data-panel" aria-label="Listado de rutas">
+      <div class="data-toolbar">
+        <div class="field"><label for="filter-user">Chofer</label><select id="filter-user" disabled><option value="">Todos los choferes</option></select></div>
+        <div class="field"><label for="filter-route">Nombre o ID de ruta</label><input id="filter-route" type="search" placeholder="Buscar ruta" disabled></div>
+        <button id="start-route" class="primary" type="button" disabled>Iniciar ruta</button>
+      </div>
+      <p id="routes-status" class="muted" role="status">Cargando rutas…</p>
+      <div id="route-table" class="table-scroll" hidden>
+        <table>
+          <thead><tr><th scope="col">Ruta</th><th scope="col">ID de ruta</th><th scope="col">Chofer</th><th scope="col">Vehículo</th><th scope="col">Estado</th><th scope="col">Última actividad</th><th scope="col">Puntos</th><th scope="col">Acciones</th></tr></thead>
+          <tbody id="route-list"></tbody>
+        </table>
+      </div>
+    </section>
+    <dialog id="route-dialog" class="panel user-dialog" aria-labelledby="route-dialog-title">
+      <h2 id="route-dialog-title">Iniciar ruta</h2>
+      <form id="route-start-form">
+        <div class="field"><label for="start-name">Nombre de la ruta</label><input id="start-name" name="routeName" maxlength="120" required></div>
+        <div class="field"><label for="start-id">ID de ruta</label><input id="start-id" name="routeId" maxlength="100" required></div>
+        <div class="field"><label for="start-driver">Chofer</label><select id="start-driver" name="userId" required></select></div>
+        <div class="field"><label for="start-vehicle">Vehículo</label><select id="start-vehicle" name="vehicleId" required></select></div>
+        <p id="route-form-status" class="muted" role="status" hidden></p>
+        <div class="dialog-actions">
+          <button id="route-cancel" class="fit" type="button">Cancelar</button>
+          <button id="route-save" class="primary" type="submit">Iniciar ruta</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="route-name-dialog" class="panel user-dialog" aria-labelledby="route-name-title">
+      <h2 id="route-name-title">Cambiar nombre de ruta</h2>
+      <form id="route-name-form">
+        <div class="field"><label for="edit-route-name">Nombre de la ruta</label><input id="edit-route-name" name="routeName" maxlength="120" required></div>
+        <p id="route-name-status" class="muted" role="status" hidden></p>
+        <div class="dialog-actions">
+          <button id="route-name-cancel" class="fit" type="button">Cancelar</button>
+          <button id="route-name-save" class="primary" type="submit">Guardar</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>
