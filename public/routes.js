@@ -63,7 +63,8 @@ function renderRoutes() {
 }
 
 async function loadRoutes(selected = filterUser.value) {
-  routes = await panelFetch('/api/routes')
+  const registeredRoutes = await panelFetch('/api/routes')
+  routes = registeredRoutes.filter(route => route.pointCount > 0)
   const drivers = new Map(routes.map(({ userId, nombre, username }) => [userId, nombre ?? username]))
   if (selected && !drivers.has(selected)) drivers.set(selected, 'Chofer seleccionado')
   filterUser.replaceChildren(new Option('Todos los choferes', ''))
